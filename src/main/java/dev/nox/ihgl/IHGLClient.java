@@ -10,6 +10,7 @@ public final class IHGLClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        IHGLConfig.load();
         LOGGER.info("I Hate Glitched Lines loaded. Vertex-format alignment patch is enabled.");
     }
 }
