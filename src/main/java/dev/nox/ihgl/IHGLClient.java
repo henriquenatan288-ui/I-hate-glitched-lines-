@@ -10,6 +10,6 @@ public final class IHGLClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("I Hate Glitched Lines loaded. Rendering diagnosis is not implemented yet.");
+        LOGGER.info("I Hate Glitched Lines loaded. Vertex-format alignment patch is enabled.");
     }
 }
