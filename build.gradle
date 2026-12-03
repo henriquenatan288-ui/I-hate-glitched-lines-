@@ -10,6 +10,13 @@ base {
 }
 
 repositories {
+    // Fabric artifacts and Minecraft tooling.
+    maven { url = uri("https://maven.fabricmc.net/") }
+
+    // Mirror Maven Central to reduce failures caused by HTTP 429 rate limits.
+    maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+
+    // Keep Maven Central as a fallback.
     mavenCentral()
 }
 
