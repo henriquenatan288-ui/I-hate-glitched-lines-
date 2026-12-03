@@ -3,7 +3,7 @@
   "id": "ihgl",
   "version": "${version}",
   "name": "I Hate Glitched Lines",
-  "description": "Investigates and fixes visual artifacts around the targeted block while preserving the vanilla block outline.",
+  "description": "A mod made to fix the buggy lines around the blocks in version 1.21.11.",
   "environment": "client",
   "icon": "assets/icon.png",
   "entrypoints": {
