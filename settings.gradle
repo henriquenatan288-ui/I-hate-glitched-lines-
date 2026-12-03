@@ -1,6 +1,11 @@
 pluginManagement {
     repositories {
-        maven { url = "https://maven.fabricmc.net/" }
+        // Fabric Loom and Fabric-specific plugins.
+        maven { url = uri("https://maven.fabricmc.net/") }
+
+        // Mirror Maven Central to avoid transient 429 rate limits from repo.maven.apache.org.
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+
         gradlePluginPortal()
         mavenCentral()
     }
