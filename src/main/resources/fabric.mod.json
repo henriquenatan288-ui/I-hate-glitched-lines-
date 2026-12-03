@@ -5,6 +5,7 @@
   "name": "I Hate Glitched Lines",
   "description": "Investigates and fixes visual artifacts around the targeted block while preserving the vanilla block outline.",
   "environment": "client",
+  "icon": "assets/icon.png",
   "entrypoints": {
     "client": [
       "dev.nox.ihgl.IHGLClient"
