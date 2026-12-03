@@ -3,7 +3,7 @@
   "id": "ihgl",
   "version": "${version}",
   "name": "I Hate Glitched Lines",
-  "description": "A mod made to fix the buggy lines around the blocks in version 1.21.11.",
+  "description": "Fixes corrupted block-selection lines and reduces distant entity-shadow rendering work.",
   "environment": "client",
   "icon": "assets/icon.png",
   "entrypoints": {
