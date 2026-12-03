@@ -1,36 +1,33 @@
 # I Hate Glitched Lines
 
-Mod client-side para Minecraft Java 1.21.11 + Fabric.
+Client-side Fabric mod for Minecraft Java 1.21.11.
 
-## Objetivo
+## Goal
 
-Investigar e corrigir artefatos visuais (retângulos/linhas) que aparecem ao mirar em blocos, preservando o contorno normal de seleção do Minecraft.
+Fix the corrupted lines/rectangles that appear around the block targeted by the crosshair, while preserving the vanilla block-selection outline.
 
-## Estado do projeto
+## Current implementation
 
-- Estrutura inicial do projeto.
-- Ainda não há correção de renderização implementada.
-- A causa do artefato precisa ser reproduzida e identificada antes de adicionar Mixins ou alterar o pipeline de renderização.
+The first fix targets misaligned vertex attributes in `VertexFormat.Builder.add`. It aligns each attribute offset to the byte size required by that attribute before the vertex format is finalized.
 
-## Requisitos
+This approach is adapted from [Aligner by artDev](https://github.com/artdeell/Aligner), which reports fixing the same 1.21.11 line-rendering glitch on MojoLauncher with LTW. The original implementation is MIT-licensed; the required notice is included in `THIRD_PARTY_NOTICES.md`.
+
+## Compatibility and testing
 
 - Minecraft Java 1.21.11
-- Fabric Loader 0.18.1 ou compatível
+- Fabric Loader 0.18.0+
 - Java 21+
+- Client-side only
 
-## Compilar
+**Important:** Aligner documents its fix specifically for MojoLauncher + LTW. This adaptation has not yet been verified on Zalith Launcher or other rendering backends. Test it there before treating the issue as fixed.
 
-Com Gradle instalado, execute:
+## Build
 
-```bash
-gradle build
-```
+Run `gradle build` from the project root. The JAR will be in `build/libs/`.
 
-O JAR será gerado em `build/libs/`.
+## Compatibility principles
 
-## Princípios de compatibilidade
-
-- Não cancelar toda a renderização do contorno de blocos.
-- Não depender de Sodium para a correção básica.
-- Manter a correção pequena e isolada.
-- Testar com e sem Sodium e registrar incompatibilidades com evidências.
+- Preserve the vanilla block-selection outline.
+- Do not cancel all line or outline rendering.
+- Keep the fix isolated and log corrected vertex formats for diagnosis.
+- Test with and without Sodium and record the renderer/launcher used.

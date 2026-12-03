@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "package": "dev.nox.ihgl.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "VertexFormatAlignmentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
